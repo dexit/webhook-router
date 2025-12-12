@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(composer require:*)",
+      "Bash(composer config:*)",
+      "Bash(composer install:*)",
+      "Bash(./vendor/bin/phpcs:*)",
+      "Bash(./vendor/bin/phpcbf:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
