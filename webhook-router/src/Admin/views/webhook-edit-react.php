@@ -66,7 +66,7 @@ $assets_available = file_exists( WEBHOOK_ROUTER_PATH . 'assets/dist/admin.js' );
 		<div class="notice notice-error">
 			<p><?php esc_html_e( 'JavaScript is required to use the advanced webhook editor. Please enable JavaScript in your browser.', 'webhook-router' ); ?></p>
 		</div>
-		<?php include __DIR__ . '/webhook-edit.php'; ?>
+		<?php require __DIR__ . '/webhook-edit.php'; ?>
 	</noscript>
 </div>
 

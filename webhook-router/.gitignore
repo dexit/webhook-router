@@ -1,0 +1,21 @@
+
+# Composer
+vendor/
+composer.lock
+
+# Node
+node_modules/
+assets/dist/
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.log
+coverage/

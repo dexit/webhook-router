@@ -134,19 +134,19 @@ class WebhookCommand {
 
 		// Format for display
 		$display = array(
-			'ID'                => $webhook['id'],
-			'Name'              => $webhook['name'],
-			'Description'       => $webhook['description'],
-			'Endpoint'          => $webhook['endpoint'],
-			'Status'            => $webhook['status'],
-			'Event Types'       => is_array( $webhook['event_types'] ) ? implode( ', ', $webhook['event_types'] ) : '',
-			'Retry Attempts'    => $webhook['retry_attempts'],
-			'Timeout'           => $webhook['timeout'] . 's',
-			'Forward To'        => $webhook['forward_to_url'] ?? 'N/A',
-			'CORS Proxy'        => $webhook['enable_cors_proxy'] ? 'Yes' : 'No',
-			'Signature Method'  => $webhook['signature_method'] ?? 'auto',
-			'Created'           => $webhook['created_at'],
-			'Updated'           => $webhook['updated_at'],
+			'ID'               => $webhook['id'],
+			'Name'             => $webhook['name'],
+			'Description'      => $webhook['description'],
+			'Endpoint'         => $webhook['endpoint'],
+			'Status'           => $webhook['status'],
+			'Event Types'      => is_array( $webhook['event_types'] ) ? implode( ', ', $webhook['event_types'] ) : '',
+			'Retry Attempts'   => $webhook['retry_attempts'],
+			'Timeout'          => $webhook['timeout'] . 's',
+			'Forward To'       => $webhook['forward_to_url'] ?? 'N/A',
+			'CORS Proxy'       => $webhook['enable_cors_proxy'] ? 'Yes' : 'No',
+			'Signature Method' => $webhook['signature_method'] ?? 'auto',
+			'Created'          => $webhook['created_at'],
+			'Updated'          => $webhook['updated_at'],
 		);
 
 		if ( $format === 'table' ) {
@@ -438,12 +438,12 @@ class WebhookCommand {
 		$logs = array_map(
 			function ( $log ) {
 				return array(
-					'ID'         => $log['id'],
-					'Webhook'    => $log['webhook_id'],
-					'Event'      => $log['event_type'] ?? 'N/A',
-					'Status'     => $log['status'],
-					'Duration'   => sprintf( '%.3fs', $log['processing_time'] ),
-					'Created'    => $log['created_at'],
+					'ID'       => $log['id'],
+					'Webhook'  => $log['webhook_id'],
+					'Event'    => $log['event_type'] ?? 'N/A',
+					'Status'   => $log['status'],
+					'Duration' => sprintf( '%.3fs', $log['processing_time'] ),
+					'Created'  => $log['created_at'],
 				);
 			},
 			$result['logs']

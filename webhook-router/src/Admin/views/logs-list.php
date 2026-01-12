@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 
 	// Show success/error messages
 	if ( isset( $_GET['message'] ) ) {
-		$message = sanitize_text_field( wp_unslash( $_GET['message'] ) );
+		$message  = sanitize_text_field( wp_unslash( $_GET['message'] ) );
 		$messages = array(
 			'deleted' => __( 'Logs deleted successfully.', 'webhook-router' ),
 			'retried' => __( 'Failed webhooks queued for retry.', 'webhook-router' ),

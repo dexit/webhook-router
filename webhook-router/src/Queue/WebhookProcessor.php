@@ -266,7 +266,7 @@ class WebhookProcessor {
 		$max_retries = ! empty( $webhook['retry_attempts'] ) ? absint( $webhook['retry_attempts'] ) : 3;
 
 		// Merge custom headers with original headers
-		$custom_headers = ! empty( $webhook['headers'] ) ? $webhook['headers'] : array();
+		$custom_headers  = ! empty( $webhook['headers'] ) ? $webhook['headers'] : array();
 		$forward_headers = array_merge( $this->sanitize_headers( $headers ), $custom_headers );
 
 		// Forward with retry
@@ -370,9 +370,9 @@ class WebhookProcessor {
 		);
 
 		if ( $forwarding_result ) {
-			$update_data['forwarded_to']       = $forwarding_result['url'] ?? null;
-			$update_data['forwarding_status']  = 'success';
-			$update_data['forwarding_time']    = $forwarding_result['duration'] ?? 0;
+			$update_data['forwarded_to']        = $forwarding_result['url'] ?? null;
+			$update_data['forwarding_status']   = 'success';
+			$update_data['forwarding_time']     = $forwarding_result['duration'] ?? 0;
 			$update_data['forwarding_response'] = wp_json_encode( $forwarding_result['response'] ?? array() );
 		}
 
@@ -411,8 +411,8 @@ class WebhookProcessor {
 		}
 
 		// Get current retry count
-		$log          = $this->log_repo->get( $log_id );
-		$retry_count  = 0; // TODO: Add retry_count column to logs table
+		$log         = $this->log_repo->get( $log_id );
+		$retry_count = 0; // TODO: Add retry_count column to logs table
 
 		if ( $retry_count >= $retry_attempts ) {
 			return;
@@ -461,7 +461,7 @@ class WebhookProcessor {
 			"Endpoint: %s\n" .
 			"Event Type: %s\n" .
 			"Error: %s\n\n" .
-			"View logs: %s",
+			'View logs: %s',
 			$webhook['name'],
 			$webhook['endpoint'],
 			$event_type ?? 'N/A',

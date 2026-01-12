@@ -198,9 +198,9 @@ defined( 'ABSPATH' ) || exit;
 			<div class="inside">
 				<?php
 				global $wpdb;
-				$stats_repo = new \WebhookRouter\Database\LogRepository();
-				$stats      = $stats_repo->get_statistics();
-				$webhooks_repo = new \WebhookRouter\Database\WebhookRepository();
+				$stats_repo     = new \WebhookRouter\Database\LogRepository();
+				$stats          = $stats_repo->get_statistics();
+				$webhooks_repo  = new \WebhookRouter\Database\WebhookRepository();
 				$webhook_counts = $webhooks_repo->get_count_by_status();
 				?>
 				<table class="widefat">

@@ -258,7 +258,7 @@ class WebhookReceiver {
 		$health['checks']['database'] = $wpdb->check_connection();
 
 		// Check if tables exist
-		$table_name              = $wpdb->prefix . 'webhook_router_webhooks';
+		$table_name                 = $wpdb->prefix . 'webhook_router_webhooks';
 		$health['checks']['tables'] = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === $table_name;
 
 		// Check if we can write to database
@@ -438,15 +438,15 @@ class WebhookReceiver {
 	/**
 	 * Log webhook reception
 	 *
-	 * @param int     $webhook_id      Webhook ID
-	 * @param array   $payload         Webhook payload
-	 * @param array   $headers         Request headers
-	 * @param string  $status          Status (processing, success, failed)
-	 * @param string  $error_message   Error message if failed
-	 * @param float   $processing_time Processing time in seconds
-	 * @param string  $ip_address      Client IP address
-	 * @param string  $event_type      Event type
-	 * @param bool    $signature_valid Signature validation result
+	 * @param int    $webhook_id      Webhook ID
+	 * @param array  $payload         Webhook payload
+	 * @param array  $headers         Request headers
+	 * @param string $status          Status (processing, success, failed)
+	 * @param string $error_message   Error message if failed
+	 * @param float  $processing_time Processing time in seconds
+	 * @param string $ip_address      Client IP address
+	 * @param string $event_type      Event type
+	 * @param bool   $signature_valid Signature validation result
 	 * @return int Log ID
 	 */
 	private function log_webhook( $webhook_id, $payload, $headers, $status, $error_message = null, $processing_time = 0, $ip_address = null, $event_type = null, $signature_valid = null ) {

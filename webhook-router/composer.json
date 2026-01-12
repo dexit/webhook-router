@@ -91,10 +91,7 @@
 
     "php-parallel-lint/php-parallel-lint": "^1.4",
 
-    "roave/security-advisories": "dev-latest",
-
-    "vimeo/psalm": "^6.0",
-    "psalm/plugin-wordpress": "^0.3"
+    "roave/security-advisories": "dev-latest"
   },
   "suggest": {
     "ext-redis": "For Redis-based caching and queue management",
@@ -143,18 +140,12 @@
     "phpcs": "phpcs --standard=WordPress src/",
     "phpcs:fix": "phpcbf --standard=WordPress src/",
     "phpstan": "phpstan analyse src/ --memory-limit=512M",
-    "psalm": "psalm --show-info=true",
     "lint": "parallel-lint src/ tests/",
-    "analyze": ["@phpcs", "@phpstan", "@psalm"],
+    "analyze": ["@phpcs", "@phpstan"],
     "rector": "rector process src/",
     "rector:dry": "rector process src/ --dry-run",
     "check": ["@lint", "@analyze", "@test"],
-    "post-install-cmd": [
-      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-    ],
-    "post-update-cmd": [
-      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-    ]
+    "plugin-check": "echo 'Run: wp plugin check webhook-router --format=json'"
   },
   "scripts-descriptions": {
     "test": "Run PHPUnit test suite",
@@ -162,12 +153,12 @@
     "phpcs": "Check code style against WordPress standards",
     "phpcs:fix": "Fix code style issues automatically",
     "phpstan": "Run static analysis with PHPStan",
-    "psalm": "Run static analysis with Psalm",
     "lint": "Check for PHP syntax errors",
     "analyze": "Run all static analysis tools",
     "rector": "Apply automated refactoring",
     "rector:dry": "Preview automated refactoring changes",
-    "check": "Run all quality checks"
+    "check": "Run all quality checks",
+    "plugin-check": "Instructions to run WordPress Plugin Check"
   },
   "extra": {
     "wordpress-plugin-slug": "webhook-router",

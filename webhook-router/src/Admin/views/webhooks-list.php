@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php
 	// Show success/error messages
 	if ( isset( $_GET['message'] ) ) {
-		$message = sanitize_text_field( wp_unslash( $_GET['message'] ) );
+		$message  = sanitize_text_field( wp_unslash( $_GET['message'] ) );
 		$messages = array(
 			'created' => __( 'Webhook created successfully.', 'webhook-router' ),
 			'updated' => __( 'Webhook updated successfully.', 'webhook-router' ),

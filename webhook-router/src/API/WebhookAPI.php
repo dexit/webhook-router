@@ -434,11 +434,11 @@ class WebhookAPI {
 
 		return new \WP_REST_Response(
 			array(
-				'success'    => true,
-				'webhooks'   => $result['webhooks'],
-				'total'      => $result['total'],
-				'page'       => $result['page'],
-				'per_page'   => $result['per_page'],
+				'success'     => true,
+				'webhooks'    => $result['webhooks'],
+				'total'       => $result['total'],
+				'page'        => $result['page'],
+				'per_page'    => $result['per_page'],
 				'total_pages' => $result['total_pages'],
 			),
 			200
