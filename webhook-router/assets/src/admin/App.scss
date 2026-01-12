@@ -1,0 +1,91 @@
+.webhook-router-app {
+  min-height: 100vh;
+  background: #f6f8fa;
+
+  &.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    .loading-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: #6a737d;
+
+      svg {
+        color: #0366d6;
+      }
+
+      span {
+        font-size: 14px;
+      }
+    }
+  }
+
+  &.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    .error-container {
+      text-align: center;
+      padding: 40px;
+      background: #fff;
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+
+      svg {
+        color: #d73a49;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: #24292e;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: #6a737d;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s;
+
+        &.btn-primary {
+          background: #2ea44f;
+          color: white;
+
+          &:hover {
+            background: #22863a;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Spin animation
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

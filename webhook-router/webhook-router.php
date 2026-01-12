@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Webhook Router
  * Plugin URI: https://github.com/webhook-router/webhook-router
- * Description: Receive webhooks, route to WordPress REST API hooks/actions, forward to external URLs with CORS proxy support and comprehensive logging
- * Version: 1.0.0
+ * Description: Advanced Webhook Router with JsonPath templates, Monaco code editor with PHP/WP autocomplete, data selection, and comprehensive logging
+ * Version: 2.0.0
  * Author: Webhook Router Team
  * Author URI: https://github.com/webhook-router
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: webhook-router
  * Domain Path: /languages
- * Requires at least: 6.0
- * Requires PHP: 7.4
+ * Requires at least: 6.2
+ * Requires PHP: 8.2
  *
  * @package WebhookRouter
  */
@@ -22,7 +22,7 @@ namespace WebhookRouter;
 defined('ABSPATH') || exit;
 
 // Define plugin constants
-define('WEBHOOK_ROUTER_VERSION', '1.0.0');
+define('WEBHOOK_ROUTER_VERSION', '2.0.0');
 define('WEBHOOK_ROUTER_FILE', __FILE__);
 define('WEBHOOK_ROUTER_PATH', plugin_dir_path(__FILE__));
 define('WEBHOOK_ROUTER_URL', plugin_dir_url(__FILE__));

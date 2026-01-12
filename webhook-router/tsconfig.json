@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["assets/src/*"],
+      "@components/*": ["assets/src/components/*"],
+      "@hooks/*": ["assets/src/hooks/*"],
+      "@stores/*": ["assets/src/stores/*"],
+      "@utils/*": ["assets/src/utils/*"],
+      "@types/*": ["assets/src/types/*"]
+    }
+  },
+  "include": ["assets/src/**/*"],
+  "exclude": ["node_modules", "assets/dist"]
+}

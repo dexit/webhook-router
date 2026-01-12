@@ -1,0 +1,291 @@
+.webhook-router-monaco-editor {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1e1e1e;
+
+  .editor-placeholder {
+    position: absolute;
+    top: 10px;
+    left: 60px;
+    color: #6a737d;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .editor-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    color: #666;
+    font-size: 14px;
+  }
+
+  .editor-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 12px;
+    background: #252526;
+    border-top: 1px solid #3c3c3c;
+    font-size: 11px;
+    color: #858585;
+
+    .language-indicator {
+      padding: 2px 8px;
+      background: #0e639c;
+      color: white;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .feature-indicator {
+      padding: 2px 6px;
+      background: #3c3c3c;
+      color: #cccccc;
+      border-radius: 3px;
+      cursor: help;
+    }
+
+    .shortcut-hint {
+      margin-left: auto;
+      color: #6a737d;
+    }
+  }
+
+  // Custom scrollbar for the editor
+  .monaco-scrollable-element {
+    &::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #1e1e1e;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #424242;
+      border-radius: 5px;
+
+      &:hover {
+        background: #4f4f4f;
+      }
+    }
+  }
+}
+
+// Light theme overrides
+.webhook-router-monaco-editor.light-theme {
+  border-color: #e1e4e8;
+  background: #ffffff;
+
+  .editor-status-bar {
+    background: #f6f8fa;
+    border-top-color: #e1e4e8;
+    color: #586069;
+
+    .feature-indicator {
+      background: #e1e4e8;
+      color: #24292e;
+    }
+  }
+}
+
+// Variable picker dropdown
+.variable-picker-dropdown {
+  position: absolute;
+  z-index: 1000;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 300px;
+
+  .variable-picker-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #3c3c3c;
+    background: #2d2d2d;
+
+    input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid #3c3c3c;
+      border-radius: 4px;
+      background: #1e1e1e;
+      color: #cccccc;
+      font-size: 13px;
+
+      &:focus {
+        outline: none;
+        border-color: #0e639c;
+      }
+    }
+  }
+
+  .variable-picker-list {
+    padding: 4px 0;
+  }
+
+  .variable-picker-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+
+    &:hover,
+    &.selected {
+      background: #094771;
+    }
+
+    .variable-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #9cdcfe;
+      word-break: break-all;
+    }
+
+    .variable-type {
+      margin-left: 8px;
+      padding: 2px 6px;
+      font-size: 10px;
+      background: #3c3c3c;
+      color: #858585;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .variable-example {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #6a9955;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 250px;
+    }
+  }
+
+  .variable-picker-category {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #858585;
+    text-transform: uppercase;
+    background: #2d2d2d;
+    border-bottom: 1px solid #3c3c3c;
+    position: sticky;
+    top: 0;
+  }
+}
+
+// Autocomplete widget customization
+.monaco-editor {
+  .suggest-widget {
+    border-radius: 4px;
+    overflow: hidden;
+
+    .monaco-list-row {
+      .suggest-icon {
+        &::before {
+          content: '';
+          display: inline-block;
+          width: 16px;
+          height: 16px;
+          margin-right: 4px;
+        }
+      }
+    }
+  }
+
+  // Parameter hints
+  .parameter-hints-widget {
+    border-radius: 4px;
+    padding: 4px 0;
+
+    .signature {
+      padding: 4px 8px;
+    }
+  }
+
+  // Hover widget
+  .hover-contents {
+    .code-snippet {
+      background: #1e1e1e;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  }
+}
+
+// Code Editor with variable insertion
+.code-editor-with-variables {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .variable-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+
+    .toolbar-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #586069;
+    }
+
+    .variable-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .variable-button {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: #ffffff;
+      border: 1px solid #e1e4e8;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #0366d6;
+        color: white;
+        border-color: #0366d6;
+      }
+    }
+
+    .insert-variable-btn {
+      padding: 6px 12px;
+      background: #2ea44f;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+
+      &:hover {
+        background: #22863a;
+      }
+    }
+  }
+}
