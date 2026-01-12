@@ -717,7 +717,7 @@ class AutocompleteAPI {
 					'endpoint'         => 'github-push',
 					'signature_method' => 'github',
 					'event_types'      => array( 'push' ),
-					'payload_mapping'  => "event_type => action\nrepo_name => {{$.payload.repository.name}}\nrepo_url => {{$.payload.repository.html_url}}\nbranch => {{$.payload.ref}}\npusher => {{$.payload.pusher.name}}\ncommit_message => {{$.payload.head_commit.message}}",
+					'payload_mapping'  => "event_type => action\nrepo_name => {{\$.payload.repository.name}}\nrepo_url => {{\$.payload.repository.html_url}}\nbranch => {{\$.payload.ref}}\npusher => {{\$.payload.pusher.name}}\ncommit_message => {{\$.payload.head_commit.message}}",
 					'custom_script'    => "// Log the push event\nerror_log('GitHub push to ' . \$payload['repository']['name']);\n\n// Create a post for tracking\nwp_insert_post([\n    'post_title' => 'Push to ' . \$payload['repository']['name'],\n    'post_content' => \$payload['head_commit']['message'],\n    'post_status' => 'publish',\n    'post_type' => 'webhook_event'\n]);",
 				),
 				'sample_payload' => array(
@@ -740,7 +740,7 @@ class AutocompleteAPI {
 					'endpoint'         => 'stripe-payment',
 					'signature_method' => 'stripe',
 					'event_types'      => array( 'payment_intent.succeeded', 'payment_intent.failed' ),
-					'payload_mapping'  => "event_type => {{$.payload.type}}\npayment_id => {{$.payload.data.object.id}}\namount => {{$.payload.data.object.amount}}\ncurrency => {{$.payload.data.object.currency}}\ncustomer_id => {{$.payload.data.object.customer}}\norder_id => {{$.payload.data.object.metadata.order_id}}",
+					'payload_mapping'  => "event_type => {{\$.payload.type}}\npayment_id => {{\$.payload.data.object.id}}\namount => {{\$.payload.data.object.amount}}\ncurrency => {{\$.payload.data.object.currency}}\ncustomer_id => {{\$.payload.data.object.customer}}\norder_id => {{\$.payload.data.object.metadata.order_id}}",
 					'custom_script'    => "// Update WooCommerce order status\nif (\$payload['type'] === 'payment_intent.succeeded') {\n    \$order_id = \$payload['data']['object']['metadata']['order_id'] ?? null;\n    if (\$order_id) {\n        \$order = wc_get_order(\$order_id);\n        if (\$order) {\n            \$order->payment_complete(\$payload['data']['object']['id']);\n        }\n    }\n}",
 				),
 				'sample_payload' => array(
@@ -766,7 +766,7 @@ class AutocompleteAPI {
 					'endpoint'         => 'shopify-order',
 					'signature_method' => 'shopify',
 					'event_types'      => array( 'orders/create', 'orders/updated' ),
-					'payload_mapping'  => "order_id => {{$.payload.id}}\nemail => {{$.payload.email}}\ntotal => {{$.payload.total_price}}\ncurrency => {{$.payload.currency}}\ncustomer_name => {{concat($.payload.customer.first_name, ' ', $.payload.customer.last_name)}}\nline_items => {{$.payload.line_items}}",
+					'payload_mapping'  => "order_id => {{\$.payload.id}}\nemail => {{\$.payload.email}}\ntotal => {{\$.payload.total_price}}\ncurrency => {{\$.payload.currency}}\ncustomer_name => {{concat(\$.payload.customer.first_name, ' ', \$.payload.customer.last_name)}}\nline_items => {{\$.payload.line_items}}",
 					'custom_script'    => "// Create/update order in WordPress\n\$order_data = [\n    'shopify_order_id' => \$payload['id'],\n    'customer_email' => \$payload['email'],\n    'total' => \$payload['total_price'],\n    'status' => \$payload['financial_status']\n];\n\n// Check if order exists\n\$existing = get_posts([\n    'post_type' => 'shop_order_sync',\n    'meta_key' => 'shopify_order_id',\n    'meta_value' => \$payload['id'],\n    'posts_per_page' => 1\n]);\n\nif (!empty(\$existing)) {\n    wp_update_post(['ID' => \$existing[0]->ID, 'post_content' => json_encode(\$order_data)]);\n} else {\n    wp_insert_post(['post_type' => 'shop_order_sync', 'post_title' => 'Order #' . \$payload['id'], 'post_content' => json_encode(\$order_data)]);\n}",
 				),
 				'sample_payload' => array(
@@ -796,7 +796,7 @@ class AutocompleteAPI {
 					'name'            => 'Slack Forwarder',
 					'endpoint'        => 'slack-notify',
 					'forward_to_url'  => 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK',
-					'payload_mapping' => "text => {{concat('New event: ', $.payload.event_type)}}\nchannel => #notifications\nusername => Webhook Bot\nicon_emoji => :bell:",
+					'payload_mapping' => "text => {{concat('New event: ', \$.payload.event_type)}}\nchannel => #notifications\nusername => Webhook Bot\nicon_emoji => :bell:",
 					'custom_script'   => "// Format payload for Slack\n\$payload = [\n    'text' => 'Webhook received: ' . (\$payload['event_type'] ?? 'unknown'),\n    'attachments' => [\n        [\n            'color' => '#36a64f',\n            'fields' => [\n                ['title' => 'Event', 'value' => \$payload['event_type'] ?? 'N/A', 'short' => true],\n                ['title' => 'Time', 'value' => date('Y-m-d H:i:s'), 'short' => true]\n            ]\n        ]\n    ]\n];",
 				),
 				'sample_payload' => array(
@@ -814,7 +814,7 @@ class AutocompleteAPI {
 					'endpoint'         => 'woo-orders',
 					'signature_method' => 'generic',
 					'event_types'      => array( 'order.created', 'order.updated' ),
-					'payload_mapping'  => "order_id => {{$.payload.id}}\nstatus => {{$.payload.status}}\ntotal => {{$.payload.total}}\ncustomer_email => {{$.payload.billing.email}}\nshipping_city => {{$.payload.shipping.city}}",
+					'payload_mapping'  => "order_id => {{\$.payload.id}}\nstatus => {{\$.payload.status}}\ntotal => {{\$.payload.total}}\ncustomer_email => {{\$.payload.billing.email}}\nshipping_city => {{\$.payload.shipping.city}}",
 					'custom_script'    => "// Send email notification for new orders\nif (\$webhook['event_type'] === 'order.created') {\n    wp_mail(\n        get_option('admin_email'),\n        'New Order #' . \$payload['id'],\n        'A new order has been placed. Total: ' . \$payload['total'] . ' ' . \$payload['currency']\n    );\n}",
 				),
 				'sample_payload' => array(
@@ -836,7 +836,7 @@ class AutocompleteAPI {
 					'endpoint'         => 'hubspot-contacts',
 					'signature_method' => 'hubspot',
 					'event_types'      => array( 'contact.creation', 'contact.propertyChange' ),
-					'payload_mapping'  => "contact_id => {{$.payload.objectId}}\nemail => {{$.payload.properties.email.value}}\nfirstname => {{$.payload.properties.firstname.value}}\nlastname => {{$.payload.properties.lastname.value}}",
+					'payload_mapping'  => "contact_id => {{\$.payload.objectId}}\nemail => {{\$.payload.properties.email.value}}\nfirstname => {{\$.payload.properties.firstname.value}}\nlastname => {{\$.payload.properties.lastname.value}}",
 					'custom_script'    => "// Create or update WordPress user\n\$email = \$payload['properties']['email']['value'] ?? '';\nif (!empty(\$email)) {\n    \$user = get_user_by('email', \$email);\n    if (!\$user) {\n        wp_create_user(\n            \$email,\n            wp_generate_password(),\n            \$email\n        );\n    }\n}",
 				),
 				'sample_payload' => array(
