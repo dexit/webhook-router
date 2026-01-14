@@ -1,9 +1,9 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import Select, { components, StylesConfig, GroupBase, OptionProps, SingleValueProps } from 'react-select';
-import { Database, Search, ChevronRight, ExternalLink, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
+import { Database, ChevronRight, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
 import { useWebhookStore } from '@/stores/webhookStore';
-import type { AutocompleteOption, DataSource, DataSourceType } from '@/types';
+import type { AutocompleteOption, DataSourceType } from '@/types';
 import './AdvancedDataSelector.scss';
 
 interface AdvancedDataSelectorProps {
@@ -130,15 +130,15 @@ export const AdvancedDataSelector: React.FC<AdvancedDataSelectorProps> = ({
   id,
   value,
   onChange,
-  dataSource,
+  dataSource: _dataSource,
   placeholder = 'Select or search...',
-  isMulti = false,
+  isMulti: _isMulti = false,
   isClearable = true,
   isSearchable = true,
-  isCreatable = false,
+  isCreatable: _isCreatable = false,
   loadOptions,
   staticOptions = [],
-  formatOptionLabel,
+  formatOptionLabel: _formatOptionLabel,
   groupBy,
   disabled = false,
   error,
@@ -147,6 +147,11 @@ export const AdvancedDataSelector: React.FC<AdvancedDataSelectorProps> = ({
   allowJsonPath = true,
   onValidate
 }) => {
+  // Suppress unused variable warnings for props reserved for future use
+  void _dataSource;
+  void _isMulti;
+  void _isCreatable;
+  void _formatOptionLabel;
   const [options, setOptions] = useState<OptionWithMeta[]>(staticOptions);
   const [isLoading, setIsLoading] = useState(false);
   const [inputValue, setInputValue] = useState('');

@@ -1,4 +1,4 @@
-import React, { StrictMode } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
@@ -73,6 +73,7 @@ if (document.readyState === 'loading') {
 }
 
 // Hot module replacement for development
+declare const module: { hot?: { accept: () => void } };
 if (module.hot) {
   module.hot.accept();
 }

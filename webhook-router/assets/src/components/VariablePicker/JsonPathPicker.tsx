@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { Search, ChevronDown, ChevronRight, Copy, Check, Zap } from 'lucide-react';
 import { useWebhookStore } from '@/stores/webhookStore';
-import { extractVariablesFromData, BUILTIN_VARIABLES, validateJsonPath } from '@/utils/jsonpath';
+import { extractVariablesFromData, BUILTIN_VARIABLES } from '@/utils/jsonpath';
 import type { JsonPathVariable } from '@/types';
 import './JsonPathPicker.scss';
 

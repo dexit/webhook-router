@@ -308,11 +308,11 @@ declare global {
       phpFunctions: PHPFunction[];
       wpFunctions: WordPressFunction[];
     };
-    wp: {
-      element: typeof import('@wordpress/element');
-      components: unknown;
-      data: unknown;
-      apiFetch: <T>(options: { path: string; method?: string; data?: unknown }) => Promise<T>;
+    wp?: {
+      element?: unknown;
+      components?: unknown;
+      data?: unknown;
+      apiFetch?: <T>(options: { path: string; method?: string; data?: unknown }) => Promise<T>;
     };
   }
 }

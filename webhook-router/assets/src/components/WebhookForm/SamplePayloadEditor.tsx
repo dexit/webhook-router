@@ -1,9 +1,8 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { FileJson, Upload, Download, RefreshCw, Trash2, Check, Copy, ChevronDown } from 'lucide-react';
+import { FileJson, Upload, Download, Trash2, Check, Copy, ChevronDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { MonacoCodeEditor } from '@/components/CodeEditor/MonacoEditor';
 import { extractVariablesFromData } from '@/utils/jsonpath';
-import type { JsonPathVariable } from '@/types';
 import './SamplePayloadEditor.scss';
 
 interface SamplePayloadEditorProps {

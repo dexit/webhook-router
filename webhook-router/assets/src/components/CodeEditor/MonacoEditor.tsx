@@ -45,7 +45,7 @@ export const MonacoCodeEditor: React.FC<MonacoEditorProps> = ({
   const disposablesRef = useRef<IDisposable[]>([]);
 
   const { registerEditor, unregisterEditor, updateEditorValue, updateCursorPosition } = useEditorStore();
-  const { samplePayload, availableVariables } = useWebhookStore();
+  const { samplePayload } = useWebhookStore();
 
   const [isEditorReady, setIsEditorReady] = useState(false);
 

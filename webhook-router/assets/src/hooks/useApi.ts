@@ -77,7 +77,7 @@ export function useUpdateWebhook() {
       const { data } = await api.put<ApiResponse<Webhook>>(`/webhooks/${id}`, webhook);
       return data.data;
     },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.webhook(variables.id) });
       queryClient.invalidateQueries({ queryKey: queryKeys.webhooks });
     },

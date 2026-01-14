@@ -640,7 +640,7 @@ export const PHP_SNIPPETS: Record<string, string> = {
 
 export function generateSuggestions(
   prefix: string,
-  cursorContext: { line: string; column: number }
+  _cursorContext: { line: string; column: number }
 ): AutocompleteSuggestion[] {
   const suggestions: AutocompleteSuggestion[] = [];
   const lowerPrefix = prefix.toLowerCase();

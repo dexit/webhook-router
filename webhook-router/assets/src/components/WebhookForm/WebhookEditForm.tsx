@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import {
@@ -24,7 +24,6 @@ import { useWebhookStore } from '@/stores/webhookStore';
 import { useCreateWebhook, useUpdateWebhook, useDeleteWebhook, useTestWebhook } from '@/hooks/useApi';
 import { MonacoCodeEditor } from '@/components/CodeEditor/MonacoEditor';
 import { JsonPathPicker } from '@/components/VariablePicker/JsonPathPicker';
-import { AdvancedDataSelector } from '@/components/DataSelector/AdvancedDataSelector';
 import { SamplePayloadEditor } from './SamplePayloadEditor';
 import type { Webhook, SignatureMethod } from '@/types';
 import './WebhookEditForm.scss';
@@ -77,7 +76,7 @@ export const WebhookEditForm: React.FC<WebhookEditFormProps> = ({
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<{ success: boolean; message: string } | null>(null);
 
-  const { currentWebhook, setCurrentWebhook, setSamplePayload, samplePayload } = useWebhookStore();
+  const { currentWebhook, setSamplePayload, samplePayload } = useWebhookStore();
   const createWebhook = useCreateWebhook();
   const updateWebhook = useUpdateWebhook();
   const deleteWebhook = useDeleteWebhook();
